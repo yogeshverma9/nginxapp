@@ -12,7 +12,7 @@ spec:
   tls:
     - hosts:
         - {{ .Values.route.host }}
-      secretName: {{ .Values.route.tlsSecretName }}
+      secretName: tls-secret  # Define a default secret name
   rules:
     - host: {{ .Values.route.host }}
       http:

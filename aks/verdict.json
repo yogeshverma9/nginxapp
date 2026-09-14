@@ -4,6 +4,7 @@
   "counts": {
     "BLOCK": 4,
     "HIGH": 2,
+    "MEDIUM": 1,
     "INFO": 5,
     "NEEDS_INPUT": 1
   }

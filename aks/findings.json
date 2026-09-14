@@ -1,20 +1,10 @@
 [
   {
     "rule_id": "M1",
-    "title": "Template references undefined value .Values.deployment.namespace",
-    "severity": "BLOCK",
-    "path": "nginx-app/templates/ingress.yaml",
-    "detail": "No values file defines 'deployment.namespace'; it renders empty. Checked: ['dev_values.yaml']",
-    "remediation": "Define deployment.namespace in every values file, or correct the template key name.",
-    "line": null,
-    "auto_fixed": false
-  },
-  {
-    "rule_id": "M1",
     "title": "Template references undefined value .Values.route.tlsSecretName",
     "severity": "BLOCK",
-    "path": "nginx-app/templates/ingress.yaml",
-    "detail": "No values file defines 'route.tlsSecretName'; it renders empty. Checked: ['dev_values.yaml']",
+    "path": "aks/templates/ingress.yaml",
+    "detail": "No values file defines 'route.tlsSecretName'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']",
     "remediation": "Define route.tlsSecretName in every values file, or correct the template key name.",
     "line": null,
     "auto_fixed": false
@@ -23,9 +13,19 @@
     "rule_id": "M1",
     "title": "Template references undefined value .Values.service.label",
     "severity": "BLOCK",
-    "path": "nginx-app/templates/ingress.yaml",
-    "detail": "No values file defines 'service.label'; it renders empty. Checked: ['dev_values.yaml']",
+    "path": "aks/templates/ingress.yaml",
+    "detail": "No values file defines 'service.label'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']",
     "remediation": "Define service.label in every values file, or correct the template key name.",
+    "line": null,
+    "auto_fixed": false
+  },
+  {
+    "rule_id": "M1",
+    "title": "Template references undefined value .Values.deployment.namespace",
+    "severity": "BLOCK",
+    "path": "nginx-app/templates/ingress.yaml",
+    "detail": "No values file defines 'deployment.namespace'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']",
+    "remediation": "Define deployment.namespace in every values file, or correct the template key name.",
     "line": null,
     "auto_fixed": false
   },
@@ -34,7 +34,7 @@
     "title": "Template references undefined value .Values.service.portValue",
     "severity": "BLOCK",
     "path": "nginx-app/templates/ingress.yaml",
-    "detail": "No values file defines 'service.portValue'; it renders empty. Checked: ['dev_values.yaml']",
+    "detail": "No values file defines 'service.portValue'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']",
     "remediation": "Define service.portValue in every values file, or correct the template key name.",
     "line": null,
     "auto_fixed": false
@@ -56,6 +56,16 @@
     "path": "nginx-app/templates/hpa.yaml",
     "detail": "No livenessProbe defined.",
     "remediation": "Add a livenessProbe.",
+    "line": null,
+    "auto_fixed": false
+  },
+  {
+    "rule_id": "L3",
+    "title": "LLM refinement rejected, reverted to deterministic output",
+    "severity": "MEDIUM",
+    "path": "nginx-app/templates/ingress.yaml",
+    "detail": "The model's response for this file failed a basic sanity/YAML check and was discarded; the deterministic transform/remediate output was kept.",
+    "remediation": "Optionally re-run with LLM_FORCE_REFRESH=true, or inspect the cached prompt/response under LLM_CACHE_DIR.",
     "line": null,
     "auto_fixed": false
   },
@@ -83,7 +93,7 @@
     "rule_id": "L1",
     "title": "LLM reviewed and updated this file",
     "severity": "INFO",
-    "path": "nginx-app/templates/hpa.yaml",
+    "path": "aks/templates/ingress.yaml",
     "detail": "Generated fresh by the model this run. Set FREEZE_OUTPUT=true in migration.env once you're happy with the result to lock it in.",
     "remediation": "",
     "line": null,
@@ -93,7 +103,7 @@
     "rule_id": "L1",
     "title": "LLM reviewed and updated this file",
     "severity": "INFO",
-    "path": "nginx-app/templates/ingress.yaml",
+    "path": "nginx-app/templates/hpa.yaml",
     "detail": "Generated fresh by the model this run. Set FREEZE_OUTPUT=true in migration.env once you're happy with the result to lock it in.",
     "remediation": "",
     "line": null,

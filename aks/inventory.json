@@ -1,7 +1,49 @@
 {
   "root": "/workspace",
-  "fileCount": 7,
+  "fileCount": 15,
   "files": {
+    "aks/Chart.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": null,
+      "apiVersion": "v2"
+    },
+    "aks/dev_values.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": null,
+      "apiVersion": null
+    },
+    "aks/templates/deployment.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": null,
+      "apiVersion": null
+    },
+    "aks/templates/hpa.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": null,
+      "apiVersion": null
+    },
+    "aks/templates/ingress.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": "Ingress",
+      "apiVersion": "networking.k8s.io/v1"
+    },
+    "aks/templates/pvc.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": null,
+      "apiVersion": null
+    },
+    "aks/templates/service.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": "Service",
+      "apiVersion": "v1"
+    },
     "nginx-app/Chart.yaml": {
       "ocpScore": 0,
       "markers": [],
@@ -9,6 +51,12 @@
       "apiVersion": "v2"
     },
     "nginx-app/dev_values.yaml": {
+      "ocpScore": 0,
+      "markers": [],
+      "kind": null,
+      "apiVersion": null
+    },
+    "nginx-app/templates/_helpers.tpl": {
       "ocpScore": 0,
       "markers": [],
       "kind": null,

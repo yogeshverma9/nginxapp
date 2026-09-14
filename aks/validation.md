@@ -2,7 +2,7 @@
 
 - **Repository:** `ocp-source`
 - **Mode:** `offline`
-- **Generated:** 2026-09-09T03:31:58+00:00
+- **Generated:** 2026-09-14T02:39:26+00:00
 
 ## Environment(s) converted
 
@@ -18,6 +18,7 @@
 |---|---|
 | BLOCK | 4 |
 | HIGH | 2 |
+| MEDIUM | 1 |
 | INFO | 5 |
 | NEEDS_INPUT | 1 |
 
@@ -26,40 +27,40 @@
 | Rule | File | Change |
 |---|---|---|
 | `T1` | `nginx-app/templates/route.yaml` | Route converted to Ingress |
+| `L1` | `aks/templates/ingress.yaml` | LLM reviewed and updated this file |
 | `L1` | `nginx-app/templates/hpa.yaml` | LLM reviewed and updated this file |
-| `L1` | `nginx-app/templates/ingress.yaml` | LLM reviewed and updated this file |
 
 ## Findings requiring action
 
-### [BLOCK] `M1` — Template references undefined value .Values.deployment.namespace
-
-**Location:** `nginx-app/templates/ingress.yaml`
-
-No values file defines 'deployment.namespace'; it renders empty. Checked: ['dev_values.yaml']
-
-**Remediation:** Define deployment.namespace in every values file, or correct the template key name.
-
 ### [BLOCK] `M1` — Template references undefined value .Values.route.tlsSecretName
 
-**Location:** `nginx-app/templates/ingress.yaml`
+**Location:** `aks/templates/ingress.yaml`
 
-No values file defines 'route.tlsSecretName'; it renders empty. Checked: ['dev_values.yaml']
+No values file defines 'route.tlsSecretName'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']
 
 **Remediation:** Define route.tlsSecretName in every values file, or correct the template key name.
 
 ### [BLOCK] `M1` — Template references undefined value .Values.service.label
 
-**Location:** `nginx-app/templates/ingress.yaml`
+**Location:** `aks/templates/ingress.yaml`
 
-No values file defines 'service.label'; it renders empty. Checked: ['dev_values.yaml']
+No values file defines 'service.label'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']
 
 **Remediation:** Define service.label in every values file, or correct the template key name.
+
+### [BLOCK] `M1` — Template references undefined value .Values.deployment.namespace
+
+**Location:** `nginx-app/templates/ingress.yaml`
+
+No values file defines 'deployment.namespace'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']
+
+**Remediation:** Define deployment.namespace in every values file, or correct the template key name.
 
 ### [BLOCK] `M1` — Template references undefined value .Values.service.portValue
 
 **Location:** `nginx-app/templates/ingress.yaml`
 
-No values file defines 'service.portValue'; it renders empty. Checked: ['dev_values.yaml']
+No values file defines 'service.portValue'; it renders empty. Checked: ['dev_values.yaml', 'dev_values.yaml']
 
 **Remediation:** Define service.portValue in every values file, or correct the template key name.
 
@@ -78,6 +79,14 @@ helm upgrade --atomic judges rollout success by readiness. Without a probe, --at
 No livenessProbe defined.
 
 **Remediation:** Add a livenessProbe.
+
+### [MED] `L3` — LLM refinement rejected, reverted to deterministic output
+
+**Location:** `nginx-app/templates/ingress.yaml`
+
+The model's response for this file failed a basic sanity/YAML check and was discarded; the deterministic transform/remediate output was kept.
+
+**Remediation:** Optionally re-run with LLM_FORCE_REFRESH=true, or inspect the cached prompt/response under LLM_CACHE_DIR.
 
 ### [INPUT] `T1` — Route TLS termination requires a secretName
 
